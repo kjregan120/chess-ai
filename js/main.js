@@ -388,6 +388,7 @@ function getBestMove(game, color, currSum) {
  * Makes the best legal move for the given color.
  */
 function makeBestMove(color) {
+  if (friend.active()) return; // no computer moves in a game with a friend
   if (color === 'b') {
     var move = getBestMove(game, color, globalSum)[0];
   } else {
@@ -561,6 +562,7 @@ $('#showHint').change(function () {
 });
 
 function showHint() {
+  if (friend.active()) return; // no computer moves in a game with a friend
   var showHint = document.getElementById('showHint');
   $board.find('.' + squareClass).removeClass('highlight-hint');
 
@@ -593,6 +595,8 @@ function greySquare(square) {
 }
 
 function onDragStart(source, piece) {
+  if (friend.active()) return friend.canDrag(piece);
+
   // do not pick up pieces if the game is over
   if (game.game_over()) return false;
 
@@ -606,6 +610,11 @@ function onDragStart(source, piece) {
 }
 
 function onDrop(source, target) {
+  if (friend.active()) {
+    removeGreySquares();
+    return friend.drop(source, target);
+  }
+
   undo_stack = [];
   removeGreySquares();
 
@@ -646,6 +655,8 @@ function onDrop(source, target) {
 }
 
 function onMouseoverSquare(square, piece) {
+  if (friend.active() && !(piece && friend.canDrag(piece))) return;
+
   // get list of possible moves for this square
   var moves = game.moves({
     square: square,

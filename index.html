@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
     <head>
+        <meta charset="utf-8">
         <title>Chess AI</title>
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <meta
@@ -53,6 +54,7 @@
 
         <!-- Custom JS -->
         <script defer src="js/main.js"></script>
+        <script defer src="js/friend.js"></script>
     </head>
     <body>
         <main>
@@ -60,13 +62,14 @@
                 <div class="row align-items-center">
                     <div class="col-md-6">
                         <h1 class="text-align-center">Simple Chess AI</h1>
-                        <div class="row justify-content-center">
+                        <div id="friendPanel" class="text-align-center"></div>
+                        <div class="row justify-content-center ai-only">
                             <span id="position-count">0</span> &nbsp positions evaluated in &nbsp <span id="time">0</span>s.
                         </div>
-                        <div class="row mb-3 justify-content-center">
+                        <div class="row mb-3 justify-content-center ai-only">
                             That's &nbsp <span id="positions-per-s">0</span> &nbsp positions / s.
                         </div>
-                        <div id="accordion">
+                        <div id="accordion" class="ai-only">
                             <div class="card">
                                 <div class="card-header" id="settingsHeading">
                                     <h2 class="text-align-center">
@@ -149,7 +152,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div id="compVsComp" class="collapse" aria-labelledby="compVsCompHeading" data-parent="#accordion">
+                        <div id="compVsComp" class="collapse ai-only" aria-labelledby="compVsCompHeading" data-parent="#accordion">
                             <div class="card-body">
                                 <div class="row text-align-center">
                                     <div class="col-md-6 my-2">
@@ -161,7 +164,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="row my-3 text-align-center">
+                        <div class="row my-3 text-align-center ai-only">
                             <div class="col-md-12">
                                 <h2>Advantage</h2>
                                 <p><span id="advantageColor">Neither side</span> has the advantage 
@@ -174,7 +177,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="row my-3 text-align-center">
+                        <div class="row my-3 text-align-center ai-only">
                             <div class="col-md-12">
                                 <h2>Status</h2>
                                 <p><span id="status">No check, checkmate, or draw.</span></p>
@@ -183,7 +186,7 @@
                     </div>
                     <div class="col-md-6">
                         <div id="myBoard"></div>
-                        <div class="row my-3 text-align-center">
+                        <div class="row my-3 text-align-center ai-only">
                             <div class="col-md-6 my-2">
                                 <button class="btn btn-danger" id="undoBtn">Undo</button>
                             </div>

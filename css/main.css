@@ -5,7 +5,7 @@
 #myBoard {
     max-width: 100%;
     height: auto;
-    overflow: scroll;
+    overflow: hidden;
 }
 
 .highlight-white {
@@ -32,4 +32,47 @@
 .btn-header {
     font-size: 20px;
     font-weight: bold;
+}
+
+/* Play a friend */
+#friendPanel {
+    margin: 1rem 0;
+    padding: 1rem;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+}
+
+.friend-mode .ai-only {
+    display: none !important;
+}
+
+.friend-code {
+    font-size: 3.5rem;
+    font-weight: bold;
+    letter-spacing: 0.25em;
+    margin-right: -0.25em;
+    line-height: 1.2;
+}
+
+.friend-turn {
+    font-size: 1.25rem;
+    font-weight: bold;
+}
+
+.friend-note {
+    margin: 0.5rem 0 0;
+    color: #a71d2a;
+}
+
+.friend-input {
+    max-width: 12rem;
+    margin: 0.5rem auto;
+    font-size: 1.75rem;
+    text-align: center;
+    letter-spacing: 0.15em;
+}
+
+/* Dragging a piece on a touch screen must not scroll the page. */
+#myBoard {
+    touch-action: none;
 }
