@@ -3,6 +3,21 @@
     <head>
         <meta charset="utf-8">
         <title>Chess AI</title>
+  <!-- Google tag (gtag.js): the same property as zerosparse.com. Loads only on
+       zerosparse.com (not the local dev server), and not when the browser
+       sends Global Privacy Control. -->
+  <script>
+    if (/(^|\.)zerosparse\.com$/.test(location.hostname) && !navigator.globalPrivacyControl) {
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){ dataLayer.push(arguments); }
+      var gaScript = document.createElement('script');
+      gaScript.async = true;
+      gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-NJRPMQ0YSF';
+      document.head.appendChild(gaScript);
+      gtag('js', new Date());
+      gtag('config', 'G-NJRPMQ0YSF');
+    }
+  </script>
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <meta
           name="description"           
